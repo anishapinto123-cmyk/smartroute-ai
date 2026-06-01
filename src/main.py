@@ -1,5 +1,5 @@
 from data.load_road_network import load_city_graph
-from algorithms.road_routing import shortest_path_by_travel_time
+from simulation.generate_orders import generate_warehouses, generate_orders, generate_vehicles
 
 
 def main():
@@ -11,24 +11,18 @@ def main():
     print("Number of nodes:", len(graph.nodes))
     print("Number of edges:", len(graph.edges))
 
-    nodes = list(graph.nodes)
+    warehouses = generate_warehouses(graph, n=2)
+    orders = generate_orders(graph, n=10)
+    vehicles = generate_vehicles(n=3)
 
-    source_node = nodes[0]
-    target_node = nodes[100]
+    print("\nWarehouses:")
+    print(warehouses)
 
-    print("\nComputing shortest path...")
-    print("Source node:", source_node)
-    print("Target node:", target_node)
+    print("\nOrders:")
+    print(orders)
 
-    path, travel_time = shortest_path_by_travel_time(
-        graph,
-        source_node,
-        target_node
-    )
-
-    print("Shortest path found!")
-    print("Number of nodes in path:", len(path))
-    print("Estimated travel time:", round(travel_time / 60, 2), "minutes")
+    print("\nVehicles:")
+    print(vehicles)
 
 
 if __name__ == "__main__":
