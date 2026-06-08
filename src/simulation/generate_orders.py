@@ -54,7 +54,7 @@ def generate_orders(graph, n=30, seed=43):
     return pd.DataFrame(data)
 
 
-def generate_vehicles(n=5, seed=44):
+def generate_vehicles(n=5, seed=44, warehouses_ids=None):
     random.seed(seed)
 
     data = []
@@ -63,7 +63,8 @@ def generate_vehicles(n=5, seed=44):
         data.append({
             "vehicle_id": f"V{i+1}",
             "capacity": random.randint(20, 40),
-            "cost_per_minute": round(random.uniform(0.5, 1.5), 2)
+            "cost_per_minute": round(random.uniform(0.5, 1.5), 2),
+            "starting_warehouse": random.choice(warehouses_ids)
         })
 
     return pd.DataFrame(data)
